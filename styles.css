@@ -1,0 +1,98 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --gap:8px;
+  --cell-size:74px;
+}
+
+/* Reset & base */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Inter, Roboto, system-ui, -apple-system, 'Segoe UI', Arial;
+  background:var(--bg);
+  color:#0f1724;
+  padding:22px;
+}
+header{ text-align:center; margin-bottom:18px }
+h1{ font-size:22px; margin-bottom:6px }
+.subtitle{ color:var(--muted); font-size:14px }
+
+/* Wrap + grid */
+.periodic-wrap{
+  max-width:1200px;
+  margin:0 auto;
+  background:linear-gradient(180deg,#ffffff, #fbfdff);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 8px 30px rgba(15,23,42,0.06);
+  border:1px solid rgba(15,23,42,0.04);
+}
+.periodic-grid{
+  display:grid;
+  grid-template-columns: repeat(18, var(--cell-size));
+  gap:var(--gap);
+  justify-content:center;
+}
+
+/* element card */
+.elem{
+  min-height:68px;
+  background:var(--card);
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.06);
+  padding:8px 6px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  transition:transform .14s ease, box-shadow .14s ease;
+  box-shadow: 0 2px 6px rgba(2,6,23,0.04);
+  font-size:12px;
+}
+.elem:hover{ transform:translateY(-6px); box-shadow:0 14px 30px rgba(2,6,23,0.08) }
+
+.elem.small{ min-width:52px; min-height:48px; padding:6px; font-size:11px }
+.elem .num{ font-size:11px; color:var(--muted); }
+.elem .sym{ font-size:18px; font-weight:700; margin-top:6px; color:#111827; }
+.elem .name{ font-size:11px; color:var(--muted); margin-top:4px; }
+.elem .mass{ font-size:10px; color:#6b7280; margin-top:2px }
+
+/* category colors (subtle backgrounds + border accents) */
+.alkali{ background: linear-gradient(180deg,#fff7f6, #fff2f1); border-left:4px solid #ef4444; }
+.alkaline{ background: linear-gradient(180deg,#fffaf0,#fff7e6); border-left:4px solid #f97316; }
+.trans{ background: linear-gradient(180deg,#f3f7ff,#eef5ff); border-left:4px solid #3b82f6; }
+.post{ background: linear-gradient(180deg,#fff6f2,#fff3f1); border-left:4px solid #ff7b6b; }
+.metalloid{ background: linear-gradient(180deg,#f1fff2,#eefef4); border-left:4px solid #22c55e; }
+.nonmetal{ background: linear-gradient(180deg,#fffef6,#fffbeb); border-left:4px solid #eab308; }
+.halogen{ background: linear-gradient(180deg,#f0fdff,#ecfbff); border-left:4px solid #8b5cf6; }
+.noble{ background: linear-gradient(180deg,#fff5fb,#fff0fb); border-left:4px solid #06b6d4; }
+.lanth{ background: linear-gradient(180deg,#f4f2ff,#f2f0ff); border-left:4px solid #9f7aea; }
+.act{ background: linear-gradient(180deg,#fff0f8,#fff6fb); border-left:4px solid #ff9bd6; }
+
+/* lanthanide/actinide rows */
+.lan-row, .act-row{
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px dashed rgba(15,23,42,0.04);
+}
+.lan-title{ font-weight:700; margin-bottom:8px; color:#111827; font-size:13px }
+.lan-items{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+
+/* legend */
+.legend{ margin-top:14px; padding-top:12px; border-top:1px solid rgba(15,23,42,0.03) }
+.legend h2{ font-size:15px; margin-bottom:8px }
+.legend ul{ display:flex; flex-wrap:wrap; gap:12px; list-style:none; padding:0; margin:0; color:var(--muted) }
+.legend li{ display:flex; align-items:center; gap:8px; font-size:13px }
+.key{ width:18px; height:12px; border-radius:3px; display:inline-block; border:1px solid rgba(15,23,42,0.06) }
+.key.alkali{ background:#ffe6e5 } .key.alkaline{ background:#fff5e0 } .key.trans{ background:#e9f0ff }
+.key.post{ background:#ffe7e1 } .key.metalloid{ background:#e8fff0 } .key.nonmetal{ background:#fffbe6 }
+.key.halogen{ background:#e8fdff } .key.noble{ background:#fff0f6 } .key.lanth{ background:#f1efff } .key.act{ background:#fff0f6 }
+
+/* footer */
+footer{ text-align:center; margin-top:16px; color:var(--muted); font-size:13px }
+
+/* responsive */
+@media (max-width:1100px){ :root{ --cell-size:64px } .elem .sym{ font-size:16px } }
+@media (max-width:760px){ :root{ --cell-size:54px } .periodic-grid{ grid-template-columns: repeat(9, calc(var(--cell-size))); } .lan-items{ gap:6px } }
